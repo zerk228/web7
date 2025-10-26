@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    #box { width: 100px; height: 100px; background: steelblue; margin: 10px; position: relative; }
+    #panel { background: #eee; padding: 10px; border: 1px solid #aaa; display: none; }
+    #gallery img { width: 80px; cursor: pointer; margin: 5px; }
+    #gallery .big { width: 200px; display: block; margin-top: 10px; }
+    
+    .accordion-item { margin-bottom: 5px; }
+    .accordion-header { 
+      background: #4682b4; 
+      color: white; 
+      padding: 10px; 
+      cursor: pointer;
+    }
+    .accordion-content { 
+      background: #f5f5f5;
+      padding: 15px;
+      display: none;
+      border: 1px solid #ddd;
+    }
+    
+    #ball-container {
+      width: 100%;
+      height: 200px;
+      border: 2px solid #333;
+      position: relative;
+      overflow: hidden;
+    }
+    #ball {
+      width: 50px;
+      height: 50px;
+      background: #ff4444;
+      border-radius: 50%;
+      position: absolute;
+      left: 0;
+      top: 75px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Part 1 -->
+  <h2>Task 1</h2>
+  <p id="p1">text (ID)</p>
+  <p class="p2">text (Class)</p>
+  <span>text (Tag)</span>
+  <button id="change">change style</button>
+
+  <hr>
+
+  <!-- Part 2 -->
+  <h2>Task 2</h2>
+  <p id="para">paragraph</p>
+  <button id="hide">hide</button>
+  <button id="show">show</button>
+  <button id="toggle">toggle</button>
+
+  <h2>Task 3</h2>
+  <img id="fadeImg" src="https://i.pinimg.com/736x/81/a0/6d/81a06d3767205d721a1141eba38625f9.jpg" alt="kitten" width="150" height="100">
+  <br>
+  <button id="fadeOut">fade out</button>
+  <button id="fadeIn">fade in</button>
+  <button id="fadeToggle">fade toggle</button>
+
+  <h2>Task 4</h2>
+  <button id="slideBtn">toggle panel</button>
+  <div id="panel">collapsible panel</div>
+
+  <hr>
+
+  <!-- Part 3 -->
+  <h2>Task 5</h2>
+  <ul id="list">
+    <li>item 1</li>
+  </ul>
+  <button id="add">add item</button>
+  <button id="remove">remove item</button>
+
+  <h2>Task 6</h2>
+  <img id="attrImg" src="https://i.pinimg.com/736x/6c/ff/7b/6cff7bf2b61be86bf1a7931253a9a02f.jpg" alt="kitten" width="150" height="100">
+  <button id="changeImg">change image</button>
+  <br><br>
+  <a id="link" href="https://ru.pinterest.com/" target="_blank">go to Pinterest</a>
+  <button id="changeLink">change link</button>
+
+  <h2>Task 7</h2>
+  <form>
+    name: <input type="text" id="name"><br><br>
+    email: <input type="email" id="email">
+  </form>
+  <p>live:</p>
+  <p>name: <span id="liveName"></span></p>
+  <p>email: <span id="liveEmail"></span></p>
+
+  <hr>
+
+  <!-- Part 4 -->
+  <h2>Animations</h2>
+  <div id="box"></div>
+  <button id="animate1">basic animate</button>
+  <button id="animate2">sequential animate</button>
+  <button id="animate3">combined animate</button>
+
+  <hr>
+
+  <!-- Part 5 -->
+  <h2>Image Gallery</h2>
+  <div id="gallery">
+    <img src="https://i.pinimg.com/1200x/0f/2a/86/0f2a86011fd58c32c80b997bb2d82ee3.jpg" alt="">
+    <img src="https://i.pinimg.com/1200x/0f/2a/86/0f2a86011fd58c32c80b997bb2d82ee3.jpg" alt="">
+    <img src="https://i.pinimg.com/1200x/0f/2a/86/0f2a86011fd58c32c80b997bb2d82ee3.jpg" alt="">
+    <div class="big"></div>
+  </div>
+
+  <h2>Accordion Menu</h2>
+  <div id="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header">section 1</div>
+      <div class="accordion-content">
+        <p>blablabla</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">section 2</div>
+      <div class="accordion-content">
+        <p>blablabla</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">section 3</div>
+      <div class="accordion-content">
+        <p>blablabla</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Bouncing Ball</h2>
+  <div id="ball-container">
+    <div id="ball"></div>
+  </div>
+  <button id="start-ball">start animation</button>
+
+  <script>
+    // Task 0. Setup
+    $(document).ready(function() {
+      console.log("jQuery is ready!");
+
+      // Task 1
+      $("#change").click(function() {
+        $("#p1").text("сhanged by id");
+        $(".p2").html("<b>changed by class</b>");
+        $("span").css({ color: "red", fontWeight: "bold" }).text("changed by tag");
+      });
+
+      // Task 2
+      $("#hide").click(() => $("#para").hide());
+      $("#show").click(() => $("#para").show());
+      $("#toggle").click(() => $("#para").toggle());
+
+      // Task 3
+      $("#fadeOut").click(() => $("#fadeImg").fadeOut());
+      $("#fadeIn").click(() => $("#fadeImg").fadeIn());
+      $("#fadeToggle").click(() => $("#fadeImg").fadeToggle());
+
+      // Task 4
+      $("#slideBtn").click(() => $("#panel").slideToggle());
+
+      // Task 5
+      $("#add").click(() => $("#list").append("<li>new item</li>"));
+      $("#remove").click(() => $("#list li:last").remove());
+
+      // Task 6
+      $("#changeImg").click(() => $("#attrImg").attr("src", "https://i.pinimg.com/736x/3f/d6/04/3fd604c8f042a5f10483c37a5f68486c.jpg"));
+      $("#changeLink").click(() => $("#link").attr("href", "https://bing.com").text("go to Bing"));
+
+      // Task 7
+      $("#name").on("input", function() {
+        $("#liveName").text($(this).val());
+      });
+      $("#email").on("input", function() {
+        $("#liveEmail").text($(this).val());
+      });
+
+      // Task 8
+      $("#animate1").click(() => {
+        $("#box").animate({ left: "200px", width: "150px", height: "150px" }, 800);
+      });
+
+      // Task 9
+      $("#animate2").click(() => {
+        $("#box")
+          .animate({ left: "200px" }, 600)
+          .animate({ top: "200px" }, 600)
+          .animate({ width: "50px", height: "50px" }, 600)
+          .animate({ left: "0px", top: "0px", width: "100px", height: "100px" }, 600);
+      });
+
+      // Task 10
+      $("#animate3").click(() => {
+        $("#box").animate({ left: "150px", top: "50px", opacity: 0.5, width: "200px", height: "200px" }, 1000);
+      });
+
+      // Task 11.1 - Image Gallery
+      $("#gallery img").click(function() {
+        const src = $(this).attr("src");
+        $(".big").fadeOut(200, function() {
+          $(this).html(`<img src='${src}' width='200'>`).fadeIn(300);
+        });
+      });
+
+      // Task 11.2 - Accordion Menu
+      $(".accordion-header").click(function() {
+        // Close all other sections
+        $(".accordion-content").not($(this).next()).slideUp(300);
+        // Toggle the clicked section
+        $(this).next(".accordion-content").slideToggle(300);
+      });
+
+      // Task 11.3 - Bouncing Ball
+      $("#start-ball").click(function() {
+        const ballAnimation = () => {
+          $("#ball")
+            .animate({ left: $("#ball-container").width() - 50 }, 1000, "linear")
+            .animate({ left: 0 }, 1000, "linear", ballAnimation);
+        };
+        
+        ballAnimation();
+      });
+    });
+  </script>
+
+</body>
+</html>
